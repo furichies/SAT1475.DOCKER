@@ -15,7 +15,8 @@ let ticketsMock = [
     diagnostico: 'Problema en la placa base.',
     solucion: null,
     fechaCierre: null,
-    satisfaccion: null
+    satisfaccion: null,
+    numeroSeguimientos: 3
   }
 ]
 
@@ -90,9 +91,9 @@ export async function GET(req: Request) {
         ticket: {
           ...ticket,
           tecnico,
-          estadoLabel: ticket.estado === 'en_progreso' ? 'En Progreso' : 
-                       ticket.estado === 'resuelto' ? 'Resuelto' :
-                       ticket.estado
+          estadoLabel: ticket.estado === 'en_progreso' ? 'En Progreso' :
+            ticket.estado === 'resuelto' ? 'Resuelto' :
+              ticket.estado
         },
         seguimientos,
         totalSeguimientos: seguimientos.length

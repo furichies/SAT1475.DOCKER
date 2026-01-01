@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sat1475-app
+    restart: always
+    ports:
+      - "0.0.0.0:3000:3000"
+    environment:
+      # Use the mounted database file
+      - DATABASE_URL=file:/app/persistent/dev.db
+      - IMAGE_SERVICE_URL=http://image-service:3002
+      # Generate random secret if not provided
+      - NEXTAUTH_SECRET=changeme_in_production
+    volumes:
+      # Mount the local prisma directory to persist the database
+      # We mount it to a separate directory to avoid conflicts with the build's prisma folder
+      - ./prisma:/app/persistent
+      # Share generated images volume
+      - shared-images:/app/public/generated-images
+    depends_on:
+      - image-service
+
+  image-service:
+    build:
+      context: ./mini-services/image-service
+      dockerfile: Dockerfile
+    container_name: sat1475-image-service
+    restart: always
+    ports:
+      - "0.0.0.0:3002:3002"
+    environment:
+      - PORT=3002
+    volumes:
+      # Mount the shared volume to where the service writes images
+      - shared-images:/app/generated-images
+
+volumes:
+  shared-images:

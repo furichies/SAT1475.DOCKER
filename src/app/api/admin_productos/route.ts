@@ -9,7 +9,7 @@ let productosAdminMock = [
     descripcionCorta: 'Intel Core i7-13700H, RTX 4070, 32GB RAM DDR5',
     descripcionLarga: 'Portátil gaming de alto rendimiento con Intel Core i7 de 13ª generación, NVIDIA GeForce RTX 4070 de 8GB, 32GB de RAM DDR5 a 6000MHz, SSD NVMe de 1TB y pantalla de 15.6" QHD 240Hz. Incluye Windows 11 Home preinstalado y 2 años de garantía.',
     precio: 1499,
-    precioOferta: 1299,
+    precioOferta: 1299 as number | null,
     stock: 12,
     stockMinimo: 5,
     categoria: 'ordenadores',

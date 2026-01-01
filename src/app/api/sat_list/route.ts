@@ -6,7 +6,7 @@ let ticketsMock = [
     id: '1',
     numeroTicket: 'SAT-2023-0001',
     usuarioId: 'demo-user-1',
-    tecnicoId: 'tecnico-1',
+    tecnicoId: 'tecnico-1' as string | null,
     tipo: 'incidencia',
     prioridad: 'alta',
     estado: 'en_progreso',
@@ -19,11 +19,11 @@ let ticketsMock = [
     solucion: null,
     tiempoEstimado: 48,
     tiempoReal: 24,
-    costeReparacion: null,
+    costeReparacion: null as number | null,
     fechaCreacion: new Date('2023-12-28T10:30:00Z'),
-    fechaAsignacion: new Date('2023-12-28T11:00:00Z'),
-    fechaResolucion: null,
-    fechaCierre: null,
+    fechaAsignacion: new Date('2023-12-28T11:00:00Z') as Date | null,
+    fechaResolucion: null as Date | null,
+    fechaCierre: null as Date | null,
     satisfaccion: null,
     numeroSeguimientos: 3
   },
@@ -31,7 +31,7 @@ let ticketsMock = [
     id: '2',
     numeroTicket: 'SAT-2023-0002',
     usuarioId: 'demo-user-1',
-    tecnicoId: 'tecnico-1',
+    tecnicoId: 'tecnico-1' as string | null,
     tipo: 'reparacion',
     prioridad: 'media',
     estado: 'asignado',
@@ -44,11 +44,11 @@ let ticketsMock = [
     solucion: null,
     tiempoEstimado: 24,
     tiempoReal: null,
-    costeReparacion: 49.99,
+    costeReparacion: 49.99 as number | null,
     fechaCreacion: new Date('2023-12-25T14:15:00Z'),
-    fechaAsignacion: new Date('2023-12-25T15:00:00Z'),
-    fechaResolucion: null,
-    fechaCierre: null,
+    fechaAsignacion: new Date('2023-12-25T15:00:00Z') as Date | null,
+    fechaResolucion: null as Date | null,
+    fechaCierre: null as Date | null,
     satisfaccion: null,
     numeroSeguimientos: 2
   },
@@ -56,7 +56,7 @@ let ticketsMock = [
     id: '3',
     numeroTicket: 'SAT-2023-0003',
     usuarioId: 'demo-user-1',
-    tecnicoId: 'tecnico-2',
+    tecnicoId: 'tecnico-2' as string | null,
     tipo: 'garantia',
     prioridad: 'baja',
     estado: 'resuelto',
@@ -69,11 +69,11 @@ let ticketsMock = [
     solucion: 'Monitor cambiado por una nueva unidad.',
     tiempoEstimado: 72,
     tiempoReal: 48,
-    costeReparacion: 0,
+    costeReparacion: 0 as number | null,
     fechaCreacion: new Date('2023-12-20T09:00:00Z'),
-    fechaAsignacion: new Date('2023-12-20T10:00:00Z'),
-    fechaResolucion: new Date('2023-12-26T16:00:00Z'),
-    fechaCierre: new Date('2023-12-26T16:30:00Z'),
+    fechaAsignacion: new Date('2023-12-20T10:00:00Z') as Date | null,
+    fechaResolucion: new Date('2023-12-26T16:00:00Z') as Date | null,
+    fechaCierre: new Date('2023-12-26T16:30:00Z') as Date | null,
     satisfaccion: 5,
     numeroSeguimientos: 8
   }
@@ -117,7 +117,7 @@ export async function GET(req: Request) {
     if (tipo) ticketsFiltrados = ticketsFiltrados.filter(t => t.tipo === tipo)
     if (prioridad) ticketsFiltrados = ticketsFiltrados.filter(t => t.prioridad === prioridad)
     if (soloPendientes) {
-      ticketsFiltrados = ticketsFiltrados.filter(t => 
+      ticketsFiltrados = ticketsFiltrados.filter(t =>
         t.estado !== 'resuelto' && t.estado !== 'cancelado' && t.estado !== 'cerrado'
       )
     }
@@ -186,7 +186,7 @@ export async function POST(req: Request) {
       id: `ticket-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       numeroTicket,
       usuarioId: 'demo-user-1',
-      tecnicoId: null,
+      tecnicoId: null as string | null,
       tipo,
       prioridad,
       estado: 'abierto',
@@ -199,9 +199,9 @@ export async function POST(req: Request) {
       solucion: null,
       tiempoEstimado: prioridad === 'urgente' ? 4 : prioridad === 'alta' ? 24 : prioridad === 'media' ? 48 : 72,
       tiempoReal: null,
-      costeReparacion: null,
+      costeReparacion: null as number | null,
       fechaCreacion: new Date(),
-      fechaAsignacion: null,
+      fechaAsignacion: null as Date | null,
       fechaResolucion: null,
       fechaCierre: null,
       satisfaccion: null,

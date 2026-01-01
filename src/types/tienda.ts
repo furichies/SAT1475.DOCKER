@@ -1,4 +1,5 @@
 import { ProductoTipo, PedidoEstado, MetodoPago } from './enums'
+import type { User } from './auth'
 
 // ==================== CATEGORÍAS ====================
 
